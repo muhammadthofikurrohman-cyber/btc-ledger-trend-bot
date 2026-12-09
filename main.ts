@@ -35,6 +35,7 @@ const EMA_EXIT = 0.008;
 const EQDD_EXIT = 0.05;
 const COOLDOWN = 24;
 const FALLBACK_STEP = 200;
+const LAST_ENTRY_STEP = 272; // no new trend entry in the final 4 hours: too late to earn back fees and drawdown
 
 const ASSETS = ["ETH", "SOL", "RAY"];
 const HOLD = { action: "hold" } as const;
@@ -267,7 +268,7 @@ function decide(line: string): object {
     return HOLD;
   }
 
-  if (step < cooldownUntilStep) return HOLD;
+  if (step < cooldownUntilStep || step > LAST_ENTRY_STEP) return HOLD;
 
   const sigs = new Map<string, Signal>();
   for (const a of ASSETS) {

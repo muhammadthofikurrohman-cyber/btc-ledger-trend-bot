@@ -36,7 +36,9 @@ The whole position is sold (100%) when any of these triggers on the held asset's
 - equity is more than 5% below its running peak (drawdown brake).
 
 After an exit the bot waits 24 steps (6 hours) before entering again, which keeps trade count
-low and avoids re-buying the same whipsaw. There is no averaging down and no mean-reversion
+low and avoids re-buying the same whipsaw. No new trend entry opens after step 272: in the
+final four hours there is too little time left to earn back the round-trip fee and any drawdown
+the position marks. There is no averaging down and no mean-reversion
 trade: a losing position is cut, never added to.
 
 ## One-trade minimum
